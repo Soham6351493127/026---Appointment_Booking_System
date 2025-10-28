@@ -1,0 +1,59 @@
+@model List<Appointment_Booking_System.Models.Appointment>
+@{
+    ViewData["Title"] = "My Appointments";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>📅 My Appointments</h2>
+    <a asp-action="BrowseServices" class="btn btn-primary">Browse Services</a>
+</div>
+
+@if (Model.Any())
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                    <th>Provider</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var appointment in Model)
+                {
+                    <tr>
+                        <td>@appointment.Service.Name</td>
+                        <td>@appointment.AppointmentDate.ToString("MMM dd, yyyy")</td>
+                        <td>@appointment.StartTime.ToString("hh:mm tt") - @appointment.EndTime.ToString("hh:mm tt")</td>
+                        <td>
+                            <span class="badge @(appointment.Status == "Confirmed" ? "bg-success" : appointment.Status == "Cancelled" ? "bg-danger" : "bg-secondary")">
+                                @appointment.Status
+                            </span>
+                        </td>
+                        <td>@appointment.Service.ProviderName</td>
+                        <td>
+                            @if (appointment.Status == "Confirmed" && appointment.AppointmentDate >= DateTime.Today)
+                            {
+                                <form asp-action="Cancel" asp-route-id="@appointment.Id" method="post" style="display:inline;">
+                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to cancel this appointment?')">Cancel</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        <p>You don't have any appointments yet.</p>
+        <a asp-action="BrowseServices" class="btn btn-primary">Browse Services</a>
+    </div>
+}
+

@@ -1,0 +1,59 @@
+@model Service
+@{
+    ViewData["Title"] = "Edit Service";
+}
+
+<h2 class="mb-4">Edit Service</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="EditService" method="post">
+            <input type="hidden" asp-for="Id" />
+            
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="3" required></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Category" class="form-label"></label>
+                <select asp-for="Category" class="form-select" required>
+                    <option value="Doctor">Doctor</option>
+                    <option value="Salon">Salon</option>
+                    <option value="Tutor">Tutor</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ProviderName" class="form-label"></label>
+                <input asp-for="ProviderName" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Price" class="form-label"></label>
+                <input asp-for="Price" class="form-control" type="number" step="0.01" required />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DurationMinutes" class="form-label"></label>
+                <input asp-for="DurationMinutes" class="form-control" type="number" required />
+            </div>
+
+            <div class="mb-3 form-check">
+                <input asp-for="IsActive" type="checkbox" class="form-check-input" />
+                <label class="form-check-label" asp-for="IsActive">Active</label>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Update</button>
+                <a asp-action="Services" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+

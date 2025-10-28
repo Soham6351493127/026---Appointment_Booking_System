@@ -1,0 +1,60 @@
+@model List<Appointment_Booking_System.Models.Service>
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="hero-section text-center">
+    <h1 class="display-4">Welcome to Appointment Booking System</h1>
+    <p class="lead">Book appointments with doctors, salons, and tutors easily</p>
+    @if (!User.Identity?.IsAuthenticated == true)
+    {
+        <div class="mt-4">
+            <a asp-controller="Account" asp-action="Register" class="btn btn-light btn-lg me-3">Get Started</a>
+            <a asp-controller="Account" asp-action="Login" class="btn btn-outline-light btn-lg">Login</a>
+        </div>
+    }
+</div>
+
+<h2 class="mb-4">📋 Available Services</h2>
+<div class="row">
+    @foreach (var service in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="mb-3">
+                        @if (service.Category == "Doctor")
+                        {
+                            <span class="badge bg-danger">🩺 @service.Category</span>
+                        }
+                        else if (service.Category == "Salon")
+                        {
+                            <span class="badge bg-info">💇 @service.Category</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning">📚 @service.Category</span>
+                        }
+                    </div>
+                    <h5 class="card-title">@service.Name</h5>
+                    <p class="card-text text-muted">@service.Description</p>
+                    <div class="border-top pt-3 mt-3">
+                        <p class="mb-1 text-muted"><strong>Provider:</strong> @service.ProviderName</p>
+                        <p class="mb-1 text-muted"><strong>Duration:</strong> @service.DurationMinutes minutes</p>
+                        <p class="mb-0">
+                            <strong class="text-success fs-4">$@service.Price.ToString("F2")</strong>
+                        </p>
+                    </div>
+                </div>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <div class="card-footer bg-transparent border-0 pb-3">
+                        <a asp-controller="User" asp-action="Book" asp-route-serviceId="@service.Id" class="btn btn-primary w-100">Book Now →</a>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>
+

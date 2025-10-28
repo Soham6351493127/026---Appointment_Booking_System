@@ -1,0 +1,67 @@
+@model Appointment
+@{
+    ViewData["Title"] = "Edit Appointment";
+}
+
+<h2 class="mb-4">Edit Appointment</h2>
+
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="EditAppointment" method="post">
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="UserId" />
+            <input type="hidden" asp-for="ServiceId" />
+            <input type="hidden" asp-for="CreatedAt" />
+
+            <div class="mb-3">
+                <label asp-for="CustomerName" class="form-label">Customer Name</label>
+                <input asp-for="CustomerName" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CustomerEmail" class="form-label">Email</label>
+                <input asp-for="CustomerEmail" class="form-control" type="email" required />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CustomerPhone" class="form-label">Phone</label>
+                <input asp-for="CustomerPhone" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="AppointmentDate" class="form-label">Date</label>
+                <input asp-for="AppointmentDate" class="form-control" type="date" required />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="StartTime" class="form-label">Start Time</label>
+                <input asp-for="StartTime" class="form-control" type="datetime-local" required />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="EndTime" class="form-label">End Time</label>
+                <input asp-for="EndTime" class="form-control" type="datetime-local" required />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Status" class="form-label">Status</label>
+                <select asp-for="Status" class="form-select" required>
+                    <option value="Confirmed">Confirmed</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Notes" class="form-label">Notes</label>
+                <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Update</button>
+                <a asp-action="Appointments" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+

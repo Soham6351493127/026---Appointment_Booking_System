@@ -1,0 +1,111 @@
+@using Appointment_Booking_System.Models.ViewModels
+@model List<TimeSlotViewModel>
+@{
+    var service = ViewData["Service"] as Service;
+    var selectedDate = ViewData["SelectedDate"] as DateTime?;
+    var bookedSlots = ViewData["BookedSlots"] as List<DateTime?>;
+}
+
+@{
+    ViewData["Title"] = "Book Appointment";
+}
+
+<h2 class="mb-4">Book: @service?.Name</h2>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">@service?.Name</h5>
+                <p class="text-muted">@service?.Category</p>
+                <p class="card-text">@service?.Description</p>
+                <p class="text-muted">Provider: @service?.ProviderName</p>
+                <p class="text-muted">Duration: @service?.DurationMinutes minutes</p>
+                <p class="card-text">
+                    <strong class="text-success">$@service?.Price.ToString("F2")</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <form asp-action="Book" method="post" id="bookingForm">
+            <input type="hidden" name="serviceId" value="@service?.Id" />
+            
+            <div class="mb-3">
+                <label class="form-label">Select Date</label>
+                <input type="date" class="form-control" name="selectedDate" value="@selectedDate?.ToString("yyyy-MM-dd")" min="@DateTime.Today.ToString("yyyy-MM-dd")" id="datePicker" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Customer Name</label>
+                <input type="text" class="form-control" name="customerName" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" class="form-control" name="customerPhone" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Notes (Optional)</label>
+                <textarea class="form-control" name="notes" rows="3"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Available Time Slots</label>
+                <div class="row" id="timeSlots">
+                    @foreach (var slot in Model)
+                    {
+                        var isBooked = bookedSlots?.Any(bs => bs.HasValue && bs.Value == slot.StartTime) ?? false;
+                        <div class="col-md-4 mb-2">
+                            <button type="button" class="btn w-100 @(isBooked ? "btn-secondary disabled" : "btn-outline-primary")" 
+                                    @(isBooked ? "disabled" : "") 
+                                    onclick="selectTimeSlot('@slot.StartTime.ToString("yyyy-MM-ddTHH:mm:ss")')">
+                                @slot.StartTime.ToString("hh:mm tt")
+                                @if (isBooked)
+                                {
+                                    <span class="badge bg-danger">Booked</span>
+                                }
+                            </button>
+                        </div>
+                    }
+                </div>
+                <input type="hidden" name="startTime" id="selectedTime" required />
+            </div>
+
+            <div class="alert alert-danger" id="errorMessage" style="display:none;"></div>
+
+            <button type="submit" class="btn btn-primary btn-lg w-100">Confirm Booking</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    let selectedTime = null;
+
+    function selectTimeSlot(time) {
+        selectedTime = time;
+        document.getElementById('selectedTime').value = time;
+        
+        // Update UI
+        document.querySelectorAll('#timeSlots button').forEach(btn => {
+            btn.classList.remove('active');
+            if (!btn.disabled && btn.textContent.includes(time.split('T')[1])) {
+                btn.classList.add('active', 'btn-primary');
+            }
+        });
+    }
+
+    document.getElementById('datePicker').addEventListener('change', function() {
+        window.location.href = '@Url.Action("Book")?serviceId=@service?.Id&selectedDate=' + this.value;
+    });
+
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+        if (!selectedTime) {
+            e.preventDefault();
+            document.getElementById('errorMessage').textContent = 'Please select a time slot';
+            document.getElementById('errorMessage').style.display = 'block';
+        }
+    });
+</script>
+
